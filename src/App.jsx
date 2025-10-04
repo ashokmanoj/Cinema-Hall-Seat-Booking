@@ -1,35 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from "react";
+import CinemaSeatBooking from "./components/cinema-seat-booking";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="min-h-screen bg-gray-950 flex flex-col items-center justify-center text-white p-6">
+      <CinemaSeatBooking
+        layout={{ rows: 8, seatsPerRow: 12, aislePosition: 5 }}
+        seatTypes={{
+          regular: { name: "Regular", price: 100, rows: [5, 6, 7, 8], color: "bg-blue-500" },
+          premium: { name: "Premium", price: 200, rows: [3, 4], color: "bg-yellow-500" },
+          vip: { name: "VIP", price: 300, rows: [1, 2], color: "bg-red-500" },
+        }}
+        bookedSeats={["A3", "A4", "B6", "C2"]}
+        currency="INR"
+        title="🎬 Cinema Seat Booking"
+        subtitle="Select your favourite seats"
+        onBookingComplete={(seats) =>
+          console.log("Booking confirmed for:", seats.map((s) => s.id))
+        }
+      />
+    </div>
+  );
+};
 
-export default App
+export default App;
