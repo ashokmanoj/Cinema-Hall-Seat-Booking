@@ -99,3 +99,5 @@ For HR / Recruiters: Demonstrates practical frontend skills: React, state manage
 
 This project is open-source and available for personal and educational use.
 Feel free to adapt or extend it according to your needs.
+
+If you like this follow me for more updates...
